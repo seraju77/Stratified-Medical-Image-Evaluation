@@ -40,6 +40,6 @@ Every table is available as CSV in [`results/tables`](../results/tables). Values
 ## Limitations
 
 - HAM10000 reflects one benchmark, and its route labels are not evidence of verification practice in clinics.
-- There are three seeds per configuration, and one for the two $\varepsilon$ ablations.
+- There are three seeds per configuration, and one for the two $`\varepsilon`$ ablations.
 - Bootstrap intervals describe test sampling on a fixed split, not variation between splits.
 - The chest data come from two collections, and small test sets lead to wide intervals.

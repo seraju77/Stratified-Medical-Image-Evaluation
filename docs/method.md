@@ -13,45 +13,59 @@ Chest settings: a pooled random split (560/80/160), within-Shenzhen (462/67/133)
 
 ## Protocol
 
-**P1, optimism of the pooled score.** For a test set $T$, a reference stratum $T_S$ and a metric $M$,
+**P1, optimism of the pooled score.** For a test set $`T`$, a reference stratum $`T_S`$ and a metric $`M`$,
 
-$$\Delta_M = M(T) - M(T_S).$$
+```math
+\Delta_M = M(T) - M(T_S).
+```
 
 Both scores are computed inside the same lesion-cluster resample. For the chest data the settings have different test sets, so the analogous difference is a descriptive contrast between evaluation settings, not the same estimand.
 
-**P2, transport of an operating point.** The threshold $\tau_A$ is the $\alpha$-quantile of the negative scores on validation images $V_A$, either pooled or biopsy only. The transport gap is
+**P2, transport of an operating point.** The threshold $`\tau_A`$ is the $`\alpha`$-quantile of the negative scores on validation images $`V_A`$, either pooled or biopsy only. The transport gap is
 
-$$G_{A \to S} = \mathrm{Spec}_{T_S}(\tau_A) - \alpha.$$
+```math
+G_{A \to S} = \mathrm{Spec}_{T_S}(\tau_A) - \alpha.
+```
 
-With $\nu_r$ the share of stratum $r$ among all negatives, specificity decomposes as
+With $`\nu_r`$ the share of stratum $`r`$ among all negatives, specificity decomposes as
 
-$$\mathrm{Spec}_T(\tau) - \mathrm{Spec}_0(\tau) = \sum_{r \neq 0} \nu_r \left[\mathrm{Spec}_r(\tau) - \mathrm{Spec}_0(\tau)\right],$$
+```math
+\mathrm{Spec}_T(\tau) - \mathrm{Spec}_0(\tau) = \sum_{r \neq 0} \nu_r \left[\mathrm{Spec}_r(\tau) - \mathrm{Spec}_0(\tau)\right],
+```
 
 so the pooled value exceeds the biopsy value by the share-weighted excess specificity of the other strata.
 
 **P3, direction at matched source size.**
 
-$$D(n) = \mathrm{AUROC}_{S \to M}(n) - \mathrm{AUROC}_{M \to S}(n), \qquad n = 138.$$
+```math
+D(n) = \mathrm{AUROC}_{S \to M}(n) - \mathrm{AUROC}_{M \to S}(n), \qquad n = 138.
+```
 
-The size dependence is summarised by $\mathrm{AUROC}(n) = a + \beta \ln n$. Matching the source size does not equalise the target sets or their prevalence.
+The size dependence is summarised by $`\mathrm{AUROC}(n) = a + \beta \ln n`$. Matching the source size does not equalise the target sets or their prevalence.
 
-**P4, recalibration budget.** In each of 200 draws, $k$ labelled target images ($k/2$ per class) are removed from the test set and used to fit Platt scaling, an intercept shift or a new threshold. With balanced accuracy $B_0$ before correction, $B_k$ after it and $B^{\ast}$ at the best threshold on all target labels,
+**P4, recalibration budget.** In each of 200 draws, $`k`$ labelled target images ($`k/2`$ per class) are removed from the test set and used to fit Platt scaling, an intercept shift or a new threshold. With balanced accuracy $`B_0`$ before correction, $`B_k`$ after it and $`B^{\ast}`$ at the best threshold on all target labels,
 
-$$R(k) = \frac{B_k - B_0}{B^{\ast} - B_0}.$$
+```math
+R(k) = \frac{B_k - B_0}{B^{\ast} - B_0}.
+```
 
-$B^{\ast}$ is an in-sample upper reference and could not be used in deployment. $R(k)$ becomes unstable when $B^{\ast} - B_0$ is small.
+$`B^{\ast}`$ is an in-sample upper reference and could not be used in deployment. $`R(k)`$ becomes unstable when $`B^{\ast} - B_0`$ is small.
 
 ## VERA
 
 **Route weights.** The target is a mixture of the observed distribution and the biopsy-confirmed one, which gives
 
-$$w(r) = \min\left\{5,\ \varepsilon + (1-\varepsilon)\,\frac{\mathbf{1}[r=0]}{\hat p(r=0)}\right\}.$$
+```math
+w(r) = \min\left\{5,\ \varepsilon + (1-\varepsilon)\,\frac{\mathbf{1}[r=0]}{\hat p(r=0)}\right\}.
+```
 
-With $\hat p(r=0) = 0.535$ and $\varepsilon = 0.2$, the weights are 1.69 for biopsy and 0.20 for the other routes. They have mean one, and the effective sample size is 0.64 of the training set.
+With $`\hat p(r=0) = 0.535`$ and $`\varepsilon = 0.2`$, the weights are 1.69 for biopsy and 0.20 for the other routes. They have mean one, and the effective sample size is 0.64 of the training set.
 
-**Class-conditional route adversary.** A two-layer network receives the features $z$ through a gradient-reversal layer and has one output row per class; the row of the true class predicts the route:
+**Class-conditional route adversary.** A two-layer network receives the features $`z`$ through a gradient-reversal layer and has one output row per class; the row of the true class predicts the route:
 
-$$\min_{\theta,\phi}\ \mathcal{L}_{\mathrm{cls}} - \lambda\,\mathcal{L}_{\mathrm{adv}}, \qquad \lambda(t) = 0.5\left[\frac{2}{1+e^{-10t}} - 1\right].$$
+```math
+\min_{\theta,\phi}\ \mathcal{L}_{\mathrm{cls}} - \lambda\,\mathcal{L}_{\mathrm{adv}}, \qquad \lambda(t) = 0.5\left[\frac{2}{1+e^{-10t}} - 1\right].
+```
 
 Conditioning on the class matters because the route predicts the label: the route alone separates malignant from benign test images with an AUROC of 0.78. Actinic keratosis, basal cell carcinoma and melanoma occur with a single route, so the adversary constrains the features of the other four classes only.
 
@@ -70,7 +84,7 @@ Conditioning on the class matters because the route predicts the label: the rout
 | `vera` | VERA | weights + conditional adversary |
 | `vera_uncond` | ablation | adversary not conditioned on the class |
 | `vera_selall` | ablation | checkpoint selected on all validation images |
-| `vera_eps_low`, `vera_eps_high` | ablation | $\varepsilon = 0.05$ and $0.5$ (one seed each) |
+| `vera_eps_low`, `vera_eps_high` | ablation | $`\varepsilon = 0.05`$ and $`0.5`$ (one seed each) |
 
 Every HAM10000 variant except `vera_selall` uses the biopsy-based checkpoint rule.
 

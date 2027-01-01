@@ -47,10 +47,10 @@ ConvNeXt-Tiny trained with empirical risk minimisation (ERM), 95% bootstrap inte
 
 | Estimand | Definition | Function |
 |:--|:--|:--|
-| **P1** Pooled-score optimism | $\Delta_M = M(T) - M(T_S)$ | `pooled_optimism` |
-| **P2** Operating-point transport | $G = \mathrm{Spec}_{T_S}(\tau_A) - \alpha$ | `operating_point_transport` |
-| **P3** Size-matched direction | $D(n) = \mathrm{AUROC}_{A \to B}(n) - \mathrm{AUROC}_{B \to A}(n)$ | `size_matched_direction` |
-| **P4** Recalibration budget | $R(k) = (B_k - B_0)\,/\,(B^{\ast} - B_0)$ | `recalibration_budget` |
+| **P1** Pooled-score optimism | $`\Delta_M = M(T) - M(T_S)`$ | `pooled_optimism` |
+| **P2** Operating-point transport | $`G = \mathrm{Spec}_{T_S}(\tau_A) - \alpha`$ | `operating_point_transport` |
+| **P3** Size-matched direction | $`D(n) = \mathrm{AUROC}_{A \to B}(n) - \mathrm{AUROC}_{B \to A}(n)`$ | `size_matched_direction` |
+| **P4** Recalibration budget | $`R(k) = (B_k - B_0)\,/\,(B^{\ast} - B_0)`$ | `recalibration_budget` |
 
 Each estimand comes with an interval or a distribution over draws, except P2, which is reported as a point estimate. The functions need only saved labels and predictions, so they work with any training framework.
 
@@ -60,7 +60,7 @@ Each estimand comes with an interval or a distribution over draws, except P2, wh
 
 VERA is a training method explored alongside the protocol. It targets the biopsy-confirmed distribution through three components:
 
-1. **Route weights** move the training loss towards biopsy-confirmed images, with $w(r)=\min\{5,\ \varepsilon+(1-\varepsilon)\,\mathbf{1}[r=0]/\hat p(r=0)\}$.
+1. **Route weights** move the training loss towards biopsy-confirmed images, with $`w(r)=\min\{5,\ \varepsilon+(1-\varepsilon)\,\mathbf{1}[r=0]/\hat p(r=0)\}`$.
 2. **A class-conditional route adversary**, placed behind a gradient-reversal layer, discourages route information within each class.
 3. **Biopsy-based checkpoint selection** keeps the epoch with the best macro-F1 on biopsy-confirmed validation images.
 
