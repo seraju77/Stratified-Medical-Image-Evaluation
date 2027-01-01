@@ -1,0 +1,21 @@
+backbone,setting,method,d_auroc,lo,hi,p,p_holm
+resnet50,pooled random,CutMix,-0.014,-0.036,0.008,0.204,1.000
+resnet50,pooled random,CLMix,-0.026,-0.057,0.003,0.084,1.000
+resnet50,within Shenzhen,CutMix,0.011,-0.012,0.036,0.300,1.000
+resnet50,within Shenzhen,CLMix,0.024,0.003,0.050,0.014,0.238
+resnet50,within Montgomery,CutMix,-0.010,-0.102,0.073,0.828,1.000
+resnet50,within Montgomery,CLMix,0.042,-0.016,0.128,0.306,1.000
+resnet50,Shenzhen to Montgomery,CutMix,0.008,-0.029,0.048,0.710,1.000
+resnet50,Shenzhen to Montgomery,CLMix,0.046,-0.004,0.096,0.072,1.000
+resnet50,Montgomery to Shenzhen,CutMix,0.066,0.041,0.090,0.001,0.020
+resnet50,Montgomery to Shenzhen,CLMix,0.012,-0.014,0.037,0.350,1.000
+convnext_tiny,pooled random,CutMix,-0.002,-0.008,0.003,0.370,1.000
+convnext_tiny,pooled random,CLMix,-0.011,-0.027,-0.000,0.046,0.736
+convnext_tiny,within Shenzhen,CutMix,0.001,-0.017,0.018,0.898,1.000
+convnext_tiny,within Shenzhen,CLMix,-0.009,-0.026,0.007,0.270,1.000
+convnext_tiny,within Montgomery,CutMix,0.000,-0.068,0.089,1.022,1.000
+convnext_tiny,within Montgomery,CLMix,-0.068,-0.203,0.063,0.310,1.000
+convnext_tiny,Shenzhen to Montgomery,CutMix,-0.034,-0.066,-0.008,0.010,0.190
+convnext_tiny,Shenzhen to Montgomery,CLMix,-0.031,-0.067,-0.007,0.012,0.216
+convnext_tiny,Montgomery to Shenzhen,CutMix,-0.002,-0.017,0.014,0.852,1.000
+convnext_tiny,Montgomery to Shenzhen,CLMix,0.003,-0.012,0.020,0.720,1.000

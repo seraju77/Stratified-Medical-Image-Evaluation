@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strateval"
+version = "1.0.0"
+description = "Stratified evaluation of medical image classifiers under verification-route and acquisition-site heterogeneity"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Md Serajun Nabi" }]
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+train = ["torch", "timm", "opencv-python-headless"]
+dev = ["pytest", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

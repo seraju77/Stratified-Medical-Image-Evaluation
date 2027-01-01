@@ -1,0 +1,12 @@
+variant,spec_all_pooled_thr,spec_biopsy_pooled_thr,spec_all_biopsy_thr,spec_biopsy_biopsy_thr,sens_pooled_thr,sens_biopsy_thr
+CLMix,0.912,0.833,0.956,0.912,0.772,0.600
+CutMix,0.900,0.805,0.949,0.901,0.763,0.633
+DANN (route),0.904,0.822,0.947,0.895,0.758,0.647
+Route weights only,0.900,0.808,0.940,0.885,0.735,0.637
+ERM,0.899,0.806,0.938,0.877,0.767,0.670
+Group DRO,0.910,0.893,0.923,0.909,0.619,0.595
+VERA,0.902,0.836,0.948,0.905,0.726,0.605
+"VERA, eps = 0.05",0.886,0.819,0.928,0.877,0.702,0.609
+"VERA, eps = 0.5",0.900,0.820,0.943,0.898,0.679,0.609
+"VERA, selection on all validation",0.908,0.833,0.954,0.909,0.730,0.605
+"VERA, unconditional adversary",0.899,0.831,0.934,0.884,0.730,0.647

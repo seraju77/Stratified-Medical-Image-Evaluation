@@ -1,0 +1,12 @@
+variant,all,biopsy,follow_up,other
+CLMix,0.024,0.022,0.046,0.067
+CutMix,0.024,0.039,0.054,0.052
+DANN (route),0.070,0.060,0.149,0.058
+Route weights only,0.022,0.040,0.039,0.079
+ERM,0.012,0.025,0.022,0.071
+Group DRO,0.069,0.031,0.146,0.124
+VERA,0.063,0.033,0.169,0.097
+"VERA, eps = 0.05",0.042,0.106,0.126,0.091
+"VERA, eps = 0.5",0.215,0.101,0.496,0.052
+"VERA, selection on all validation",0.098,0.039,0.250,0.081
+"VERA, unconditional adversary",0.092,0.055,0.261,0.044

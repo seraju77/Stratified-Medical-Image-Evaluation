@@ -1,0 +1,25 @@
+backbone,setting,metric,drop,lo,hi
+resnet50,within Shenzhen,auroc,0.028,-0.033,0.084
+resnet50,within Shenzhen,bacc,0.009,-0.076,0.082
+resnet50,within Shenzhen,bacc_oracle,0.027,-0.046,0.096
+resnet50,within Montgomery,auroc,0.033,-0.060,0.169
+resnet50,within Montgomery,bacc,0.094,-0.069,0.272
+resnet50,within Montgomery,bacc_oracle,0.031,-0.090,0.139
+resnet50,Shenzhen to Montgomery,auroc,0.118,0.041,0.202
+resnet50,Shenzhen to Montgomery,bacc,0.180,0.092,0.262
+resnet50,Shenzhen to Montgomery,bacc_oracle,0.134,0.052,0.210
+resnet50,Montgomery to Shenzhen,auroc,0.164,0.117,0.211
+resnet50,Montgomery to Shenzhen,bacc,0.188,0.118,0.249
+resnet50,Montgomery to Shenzhen,bacc_oracle,0.187,0.128,0.246
+convnext_tiny,within Shenzhen,auroc,0.014,-0.021,0.049
+convnext_tiny,within Shenzhen,bacc,0.039,-0.020,0.098
+convnext_tiny,within Shenzhen,bacc_oracle,0.029,-0.024,0.080
+convnext_tiny,within Montgomery,auroc,0.058,-0.021,0.185
+convnext_tiny,within Montgomery,bacc,0.118,-0.018,0.290
+convnext_tiny,within Montgomery,bacc_oracle,0.065,-0.031,0.173
+convnext_tiny,Shenzhen to Montgomery,auroc,0.023,-0.018,0.063
+convnext_tiny,Shenzhen to Montgomery,bacc,0.095,0.027,0.163
+convnext_tiny,Shenzhen to Montgomery,bacc_oracle,0.051,-0.006,0.106
+convnext_tiny,Montgomery to Shenzhen,auroc,0.108,0.073,0.143
+convnext_tiny,Montgomery to Shenzhen,bacc,0.230,0.180,0.277
+convnext_tiny,Montgomery to Shenzhen,bacc_oracle,0.143,0.100,0.180

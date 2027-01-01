@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Stratified Medical Image Evaluation"
+version: 1.0.0
+date-released: 2027-01-01
+authors:
+  - family-names: Nabi
+    given-names: Md Serajun
+    affiliation: Multimedia University
+    orcid: "https://orcid.org/0009-0000-5729-7640"
+repository-code: "https://github.com/seraju77/Stratified-Medical-Image-Evaluation"
+license: MIT

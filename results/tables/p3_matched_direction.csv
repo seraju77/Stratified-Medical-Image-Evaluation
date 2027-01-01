@@ -1,0 +1,7 @@
+backbone,metric,s2m_minus_m2s,lo,hi
+resnet50,auroc,-0.029,-0.118,0.059
+resnet50,bacc,-0.044,-0.125,0.042
+resnet50,bacc_oracle,-0.002,-0.071,0.072
+convnext_tiny,auroc,-0.008,-0.080,0.056
+convnext_tiny,bacc,0.103,0.025,0.173
+convnext_tiny,bacc_oracle,0.016,-0.055,0.081
